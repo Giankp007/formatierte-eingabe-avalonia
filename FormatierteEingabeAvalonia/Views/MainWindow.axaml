@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FormatierteEingabeAvalonia.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="300"
+        x:Class="FormatierteEingabeAvalonia.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="320" Height="300"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Title="Personen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <!-- Drei Zeilen: Titel oben, Personendaten in der Mitte, Buttons unten -->
+    <Grid Margin="14" RowDefinitions="Auto,*,Auto">
+
+        <TextBlock Grid.Row="0" Text="Person:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+        <!-- Personendaten der aktuell ausgewählten Person -->
+        <StackPanel Grid.Row="1" Spacing="4">
+            <TextBlock Text="{Binding CurrentPerson.Name}" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Text="{Binding CurrentPerson.FirstName}" FontSize="14"/>
+            <TextBlock Text="{Binding CurrentPerson.Ahv}" Foreground="Gray" FontSize="12" Margin="0,6,0,0"/>
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="Region:" Foreground="Gray" FontSize="12"/>
+                <TextBlock Text="{Binding CurrentPerson.Region}" Foreground="Gray" FontSize="12"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Untere Leiste: links Navigation, rechts Aktionen -->
+        <DockPanel Grid.Row="2">
+            <!-- Navigations-Buttons (gebunden an Commands im ViewModel) -->
+            <StackPanel Orientation="Horizontal" Spacing="6" DockPanel.Dock="Left">
+                <Button Content="&lt;" Width="40" Command="{Binding PreviousCommand}"
+                        ToolTip.Tip="Vorherige Person"/>
+                <Button Content="&gt;" Width="40" Command="{Binding NextCommand}"
+                        ToolTip.Tip="Nächste Person"/>
+                <TextBlock Text="{Binding Position}" VerticalAlignment="Center"
+                           Margin="6,0,0,0" Foreground="Gray"/>
+            </StackPanel>
+
+            <!-- Aktions-Buttons (öffnen den modalen Dialog im Code-Behind) -->
+            <StackPanel Orientation="Horizontal" Spacing="6"
+                        HorizontalAlignment="Right" DockPanel.Dock="Right">
+                <Button Content="Neu" Click="OnNewClick"/>
+                <Button Content="bearbeiten" Click="OnEditClick"
+                        IsEnabled="{Binding HasCurrent}"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+
+</Window>

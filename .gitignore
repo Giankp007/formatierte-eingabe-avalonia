@@ -1,0 +1,18 @@
+# .NET build output
+bin/
+obj/
+out/
+
+# Rider / Visual Studio
+.idea/
+.vs/
+*.user
+*.suo
+
+# Build artefacts
+*.dll
+*.pdb
+
+# OS
+.DS_Store
+Thumbs.db
